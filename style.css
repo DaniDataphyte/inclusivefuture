@@ -1,0 +1,36 @@
+/*
+Theme Name: Inclusive Future
+Theme URI: http://inclusivefuture.test
+Author: Inclusive Future
+Author URI: inclusivefuture
+Description: A custom WordPress theme for Inclusive Future.
+Version: 1.0.0
+Requires at least: 6.7
+Tested up to: 6.8
+Requires PHP: 8.1
+Text Domain: inclusivefuture
+*/
+
+/*
+ * This file provides the WordPress theme header and a tiny visual fallback.
+ * Tailwind styles are loaded from the built asset pipeline when available.
+ */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}

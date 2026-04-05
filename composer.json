@@ -1,0 +1,13 @@
+{
+    "name": "inclusivefuture-theme",
+    "description": "Custom WordPress theme for Inclusive Future",
+    "type": "project",
+    "require": {
+        "htmlburger/carbon-fields": "^3.6"
+    },
+    "autoload": {
+        "files": [
+            "inc/helpers.php"
+        ]
+    }
+}
