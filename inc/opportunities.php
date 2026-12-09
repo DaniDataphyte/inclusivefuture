@@ -8,16 +8,103 @@
 use Carbon_Fields\Container;
 use Carbon_Fields\Field;
 
+function inclusivefuture_opportunities_routes(): array
+{
+    return [
+        '^opportunities/page/([1-9][0-9]*)/?$' => 'index.php?category_name=opportunities&paged=$matches[1]',
+        '^opportunities/?$' => 'index.php?category_name=opportunities',
+    ];
+}
+
+function inclusivefuture_opportunities_has_page_conflict(): bool
+{
+    $page = get_page_by_path('opportunities');
+
+    return $page instanceof WP_Post && is_post_publicly_viewable($page);
+}
+
 function inclusivefuture_register_opportunities_routes(): void
 {
-    add_rewrite_rule('^opportunities/page/([1-9][0-9]*)/?$', 'index.php?category_name=opportunities&paged=$matches[1]', 'top');
-    add_rewrite_rule('^opportunities/?$', 'index.php?category_name=opportunities', 'top');
+    foreach (inclusivefuture_opportunities_routes() as $pattern => $query) {
+        add_rewrite_rule($pattern, $query, 'top');
+    }
 }
 add_action('init', 'inclusivefuture_register_opportunities_routes');
 
+function inclusivefuture_keep_existing_opportunities_page(array $rules): array
+{
+    if (inclusivefuture_opportunities_has_page_conflict()) {
+        return array_diff_key($rules, inclusivefuture_opportunities_routes());
+    }
+
+    return $rules;
+}
+add_filter('rewrite_rules_array', 'inclusivefuture_keep_existing_opportunities_page');
+
+function inclusivefuture_opportunities_setup(): ?WP_Error
+{
+    // Increment this version when the deployment setup or archive routes change.
+    $version = 1;
+    $option  = 'inclusivefuture_opportunities_setup_version';
+
+    if ((int) get_option($option, 0) >= $version) {
+        return null;
+    }
+
+    if (get_option('permalink_structure') && inclusivefuture_opportunities_has_page_conflict()) {
+        return new WP_Error('opportunities_page_conflict', __('A published page already uses the Opportunities slug. Rename that page before setting up the Opportunities archive.', 'inclusivefuture'));
+    }
+
+    if (! get_category_by_slug('opportunities')) {
+        $result = wp_insert_term(__('Opportunities', 'inclusivefuture'), 'category', [
+            'slug' => 'opportunities',
+            'description' => __('Explore opportunities to work with Inclusive Futures Initiative.', 'inclusivefuture'),
+        ]);
+
+        if (is_wp_error($result) && ! get_category_by_slug('opportunities')) {
+            return $result;
+        }
+    }
+
+    if (get_option('permalink_structure')) {
+        $expected = inclusivefuture_opportunities_routes();
+        if (array_intersect_assoc($expected, (array) get_option('rewrite_rules')) !== $expected) {
+            flush_rewrite_rules(false);
+
+            if (array_intersect_assoc($expected, (array) get_option('rewrite_rules')) !== $expected) {
+                return new WP_Error('opportunities_rewrite_failed', __('WordPress did not save the Opportunities rewrite rules.', 'inclusivefuture'));
+            }
+        }
+    }
+
+    if (! update_option($option, $version, false) && (int) get_option($option, 0) < $version) {
+        return new WP_Error('opportunities_setup_not_saved', __('WordPress could not record the Opportunities setup as complete.', 'inclusivefuture'));
+    }
+
+    return null;
+}
+
+function inclusivefuture_maybe_setup_opportunities(): void
+{
+    if (wp_doing_ajax() || wp_doing_cron() || is_network_admin() || ! current_user_can('manage_options')) {
+        return;
+    }
+
+    $error = inclusivefuture_opportunities_setup();
+    if (is_wp_error($error)) {
+        add_action('admin_notices', static function () use ($error): void {
+            printf(
+                '<div class="notice notice-error"><p>%s</p></div>',
+                esc_html(sprintf(__('Opportunities setup is pending: %s', 'inclusivefuture'), $error->get_error_message()))
+            );
+        });
+    }
+}
+add_action('admin_init', 'inclusivefuture_maybe_setup_opportunities');
+
 function inclusivefuture_opportunities_term_link(string $url, WP_Term $term, string $taxonomy): string
 {
-    if ('category' === $taxonomy && 'opportunities' === $term->slug && get_option('permalink_structure')) {
+    if ('category' === $taxonomy && 'opportunities' === $term->slug && get_option('permalink_structure') && ! inclusivefuture_opportunities_has_page_conflict()) {
         return home_url(user_trailingslashit('/opportunities', 'category'));
     }
 
