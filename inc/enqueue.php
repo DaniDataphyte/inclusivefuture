@@ -13,6 +13,13 @@ function inclusivefuture_enqueue_assets(): void
 {
     $inclusivefuture_version = wp_get_theme()->get('Version');
 
+    wp_enqueue_style(
+        'inclusivefuture-fonts',
+        'https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300;0,400;0,600;0,700;0,800;0,900;1,700&display=swap',
+        [],
+        null
+    );
+
     if (inclusivefuture_should_use_vite_dev_server()) {
         wp_enqueue_script('inclusivefuture-vite-client', inclusivefuture_get_vite_dev_server_url() . '/@vite/client', [], null, false);
         wp_script_add_data('inclusivefuture-vite-client', 'type', 'module');

@@ -18,8 +18,12 @@ $inclusivefuture_includes = [
     'cleanup.php',
     'enqueue.php',
     'carbon-fields.php',
+    'about-editor.php',
+    'programmes-editor.php',
     'post-types.php',
     'taxonomies.php',
+    'resources.php',
+    'opportunities.php',
     'template-tags.php',
 ];
 

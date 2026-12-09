@@ -7,13 +7,17 @@
 
 $inclusivefuture_contact_url = inclusivefuture_get_page_url('contact');
 ?>
-<section class="wocro-cta-band">
+<section
+    class="wocro-cta-band"
+    style="--wocro-cta-image: url('<?php echo esc_url(inclusivefuture_wocro_image_uri('AdobeStock_2027292304.jpeg')); ?>');"
+>
+    <div class="wocro-cta-band__image" aria-hidden="true"></div>
+    <div class="wocro-cta-band__overlay" aria-hidden="true"></div>
     <div class="wocro-container wocro-cta-band__inner">
         <div class="wocro-cta-band__copy">
-            <span class="wocro-eyebrow"><?php esc_html_e('Stay connected', 'inclusivefuture'); ?></span>
-            <h2><?php esc_html_e('There is a place for you in this work.', 'inclusivefuture'); ?></h2>
+            <h2><?php esc_html_e('Stay connected', 'inclusivefuture'); ?></h2>
             <p>
-                <?php esc_html_e('Whether you work in research, advocacy, policy, media, or funding, WoCRO exists to connect evidence with collective action.', 'inclusivefuture'); ?>
+                <?php esc_html_e("Whether you work in research, civil society, policy, media, philanthropy, technology and innovation, or development, there's a place for you in strengthening rights through evidence, narrative and collaboration.", 'inclusivefuture'); ?>
             </p>
         </div>
 

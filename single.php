@@ -5,6 +5,11 @@
  * @package InclusiveFuture
  */
 
+if (is_singular('post') && has_category('opportunities', get_queried_object_id())) {
+    get_template_part('template-parts/posts/opportunity');
+    return;
+}
+
 get_header();
 ?>
 <main class="mx-auto max-w-4xl px-6 py-16">

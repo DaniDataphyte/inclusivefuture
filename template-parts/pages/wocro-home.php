@@ -1,204 +1,114 @@
 <?php
 /**
- * WOCRO home page content.
+ * Inclusive Futures home page content.
  *
  * @package InclusiveFuture
  */
 
-$inclusivefuture_about_url     = inclusivefuture_get_page_url(['about-us', 'about']);
-$inclusivefuture_resources_url = inclusivefuture_get_page_url('resources');
-$inclusivefuture_contact_url   = inclusivefuture_get_page_url('contact');
+$inclusivefuture_home_field = static function (string $key): string {
+    return trim((string) inclusivefuture_carbon_get_post_meta($key));
+};
+$inclusivefuture_featured_insights = inclusivefuture_get_featured_insights();
+$inclusivefuture_home_pillars = inclusivefuture_carbon_get_post_meta('if_home_pillars', null, []);
+
+if (! is_array($inclusivefuture_home_pillars)) {
+    $inclusivefuture_home_pillars = [];
+}
+
+$inclusivefuture_home_hero_image = $inclusivefuture_home_field('if_home_hero_image');
+$inclusivefuture_home_hero_line_one = $inclusivefuture_home_field('if_home_hero_line_one');
+$inclusivefuture_home_hero_line_one_emphasis = $inclusivefuture_home_field('if_home_hero_line_one_emphasis');
+$inclusivefuture_home_hero_line_two_emphasis = $inclusivefuture_home_field('if_home_hero_line_two_emphasis');
+$inclusivefuture_home_hero_line_two = $inclusivefuture_home_field('if_home_hero_line_two');
+$inclusivefuture_home_hero_line_two_accent = $inclusivefuture_home_field('if_home_hero_line_two_accent');
+$inclusivefuture_home_hero_body = $inclusivefuture_home_field('if_home_hero_body');
+$inclusivefuture_home_hero_button_label = $inclusivefuture_home_field('if_home_hero_button_label');
+$inclusivefuture_home_hero_button_url = $inclusivefuture_home_field('if_home_hero_button_url');
+$inclusivefuture_home_insights_heading = $inclusivefuture_home_field('if_home_insights_heading');
+$inclusivefuture_home_insights_body = $inclusivefuture_home_field('if_home_insights_body');
+$inclusivefuture_home_approach_eyebrow = $inclusivefuture_home_field('if_home_approach_eyebrow');
+$inclusivefuture_home_approach_heading = $inclusivefuture_home_field('if_home_approach_heading');
+$inclusivefuture_home_approach_body = $inclusivefuture_home_field('if_home_approach_body');
+$inclusivefuture_home_programmes_eyebrow = $inclusivefuture_home_field('if_home_programmes_eyebrow');
+$inclusivefuture_home_programmes_heading = $inclusivefuture_home_field('if_home_programmes_heading');
+$inclusivefuture_home_programmes_body = $inclusivefuture_home_field('if_home_programmes_body');
+$inclusivefuture_home_programme_image = $inclusivefuture_home_field('if_home_programme_image');
+$inclusivefuture_home_programme_label = $inclusivefuture_home_field('if_home_programme_label');
+$inclusivefuture_home_programme_heading = $inclusivefuture_home_field('if_home_programme_heading');
+$inclusivefuture_home_programme_body = $inclusivefuture_home_field('if_home_programme_body');
+$inclusivefuture_home_programme_link_label = $inclusivefuture_home_field('if_home_programme_link_label');
+$inclusivefuture_home_programme_link_url = $inclusivefuture_home_field('if_home_programme_link_url');
+$inclusivefuture_home_cta_image = $inclusivefuture_home_field('if_home_cta_image');
+$inclusivefuture_home_cta_heading = $inclusivefuture_home_field('if_home_cta_heading');
+$inclusivefuture_home_cta_body = $inclusivefuture_home_field('if_home_cta_body');
+$inclusivefuture_home_cta_primary_label = $inclusivefuture_home_field('if_home_cta_primary_label');
+$inclusivefuture_home_cta_primary_url = $inclusivefuture_home_field('if_home_cta_primary_url');
+$inclusivefuture_home_cta_secondary_label = $inclusivefuture_home_field('if_home_cta_secondary_label');
+$inclusivefuture_home_cta_secondary_url = $inclusivefuture_home_field('if_home_cta_secondary_url');
 ?>
 <main class="wocro-page">
     <div id="page-home" class="page page-home active">
-        <section class="hero" style="--page-home-hero-image: url('<?php echo esc_url(inclusivefuture_wocro_image_uri('img_women_sitting.jpeg')); ?>');">
-            <div class="hero-bg"></div>
-            <div class="hero-pattern"></div>
-            <div class="hero-overlay"></div>
-            <div class="hero-arc"></div>
-            <div class="hero-arc2"></div>
-            <div class="hero-slash"></div>
+        <section class="hero"<?php if ($inclusivefuture_home_hero_image) : ?> style="--page-home-hero-image: url('<?php echo esc_url($inclusivefuture_home_hero_image); ?>');"<?php endif; ?>>
+            <div class="hero-bg"></div><div class="hero-pattern"></div><div class="hero-overlay"></div><div class="hero-arc"></div><div class="hero-arc2"></div>
             <div class="wocro-container hero-inner" data-aos="fade-up">
-                <h1>
-                    <?php esc_html_e('Turning evidence', 'inclusivefuture'); ?><br>
-                    <?php esc_html_e('into', 'inclusivefuture'); ?><br>
-                    <em><?php esc_html_e('collective action', 'inclusivefuture'); ?></em>
-                    <?php esc_html_e(' for', 'inclusivefuture'); ?><br>
-                    <span class="c"><?php esc_html_e('women and', 'inclusivefuture'); ?></span><br>
-                    <span class="c"><?php esc_html_e('children\'s', 'inclusivefuture'); ?></span>
-                    <?php esc_html_e(' rights', 'inclusivefuture'); ?>
-                </h1>
-                <p class="hero-sub">
-                    <?php esc_html_e('Inclusive Futures Initiative (IFI) works to strengthen action across Africa\'s women\'s and children\'s rights ecosystem by aligning evidence, narrative, and collaboration.', 'inclusivefuture'); ?>
-                </p>
-                <p class="hero-sub hero-sub--secondary">
-                    <?php esc_html_e('Through its flagship programme, the Women and Children\'s Rights Observatory (WoCRO), IFI produces research, translates evidence into insight, and enables collaboration across the ecosystem.', 'inclusivefuture'); ?>
-                </p>
-                <div class="hero-btns">
-                    <a class="btn btn-gold" href="<?php echo esc_url($inclusivefuture_about_url); ?>">
-                        <?php esc_html_e('Explore Our Work', 'inclusivefuture'); ?>
-                        <span class="material-icons wocro-icon-inline" aria-hidden="true">arrow_forward</span>
-                    </a>
-                    <a class="btn btn-ghost" href="<?php echo esc_url($inclusivefuture_resources_url); ?>">
-                        <?php esc_html_e('View Research', 'inclusivefuture'); ?>
-                    </a>
-                </div>
+                <?php if ($inclusivefuture_home_hero_line_one || $inclusivefuture_home_hero_line_one_emphasis || $inclusivefuture_home_hero_line_two_emphasis || $inclusivefuture_home_hero_line_two || $inclusivefuture_home_hero_line_two_accent) : ?>
+                    <h1 class="hero-title">
+                        <span class="hero-title__line"><?php echo esc_html($inclusivefuture_home_hero_line_one); ?> <?php if ($inclusivefuture_home_hero_line_one_emphasis) : ?><em><?php echo esc_html($inclusivefuture_home_hero_line_one_emphasis); ?></em><?php endif; ?></span>
+                        <span class="hero-title__line"><?php if ($inclusivefuture_home_hero_line_two_emphasis) : ?><em><?php echo esc_html($inclusivefuture_home_hero_line_two_emphasis); ?></em><?php endif; ?> <?php echo esc_html($inclusivefuture_home_hero_line_two); ?> <?php if ($inclusivefuture_home_hero_line_two_accent) : ?><span class="c"><?php echo esc_html($inclusivefuture_home_hero_line_two_accent); ?></span><?php endif; ?></span>
+                    </h1>
+                <?php endif; ?>
+                <?php if ($inclusivefuture_home_hero_body) : ?><p class="hero-sub"><?php echo esc_html($inclusivefuture_home_hero_body); ?></p><?php endif; ?>
+                <?php if ($inclusivefuture_home_hero_button_label && $inclusivefuture_home_hero_button_url) : ?><div class="hero-btns"><a class="btn btn-gold" href="<?php echo esc_url($inclusivefuture_home_hero_button_url); ?>"><?php echo esc_html($inclusivefuture_home_hero_button_label); ?> <span aria-hidden="true">&rarr;</span></a></div><?php endif; ?>
             </div>
         </section>
 
-        <div class="pb">
-            <div class="wocro-container pb-inner">
-                <div class="pb-num">3</div>
-                <div class="pb-div"></div>
-                <div class="pb-text">
-                    <h4><?php esc_html_e('Strategic Pillars', 'inclusivefuture'); ?></h4>
-                    <p>
-                        <?php esc_html_e('Evidence', 'inclusivefuture'); ?> &middot;
-                        <?php esc_html_e('Narrative', 'inclusivefuture'); ?> &middot;
-                        <?php esc_html_e('Collaboration', 'inclusivefuture'); ?> &mdash;
-                        <?php esc_html_e('driving rights-informed action', 'inclusivefuture'); ?>
-                    </p>
+        <?php if ($inclusivefuture_home_insights_heading || $inclusivefuture_home_insights_body || $inclusivefuture_featured_insights) : ?>
+            <section class="ifi-featured-insights"><div class="wocro-container">
+                <?php if ($inclusivefuture_home_insights_heading || $inclusivefuture_home_insights_body) : ?><div class="ifi-section-heading">
+                    <?php if ($inclusivefuture_home_insights_heading) : ?><h2><?php echo esc_html($inclusivefuture_home_insights_heading); ?></h2><?php endif; ?>
+                    <?php if ($inclusivefuture_home_insights_body) : ?><p><?php echo esc_html($inclusivefuture_home_insights_body); ?></p><?php endif; ?>
+                </div><?php endif; ?>
+                <div class="ifi-insight-grid">
+                    <?php foreach ($inclusivefuture_featured_insights as $inclusivefuture_insight) : ?>
+                        <?php $inclusivefuture_insight_id = (int) $inclusivefuture_insight->ID; $inclusivefuture_insight_image = inclusivefuture_get_resource_image_url($inclusivefuture_insight_id); $inclusivefuture_insight_type = inclusivefuture_get_resource_category_presentation($inclusivefuture_insight_id); ?>
+                        <a class="ifi-insight-card" href="<?php echo esc_url(get_permalink($inclusivefuture_insight_id)); ?>"><div class="ifi-insight-card__image"><img src="<?php echo esc_url($inclusivefuture_insight_image); ?>" alt="" loading="lazy"><h3><?php echo esc_html(get_the_title($inclusivefuture_insight_id)); ?></h3></div><div class="ifi-insight-card__body"><span><?php echo esc_html($inclusivefuture_insight_type['badge_label']); ?></span><strong><?php esc_html_e('View Resource', 'inclusivefuture'); ?> &rarr;</strong></div></a>
+                    <?php endforeach; ?>
                 </div>
-            </div>
-        </div>
+            </div></section>
+        <?php endif; ?>
 
-        <section class="approach">
-            <div class="wocro-container">
-                <span class="eyebrow"><?php esc_html_e('Our Approach', 'inclusivefuture'); ?></span>
-                <h2><?php esc_html_e('Three pillars, one mission', 'inclusivefuture'); ?></h2>
-                <p class="sub">
-                    <?php esc_html_e('Our strategic pillars work in sequence - evidence informs narrative, narrative enables collaboration, and collaboration amplifies impact.', 'inclusivefuture'); ?>
-                </p>
+        <?php if ($inclusivefuture_home_approach_eyebrow || $inclusivefuture_home_approach_heading || $inclusivefuture_home_approach_body || $inclusivefuture_home_pillars) : ?>
+            <section class="approach"><div class="wocro-container">
+                <div class="ifi-approach-heading"><div>
+                    <?php if ($inclusivefuture_home_approach_eyebrow) : ?><span class="eyebrow"><?php echo esc_html($inclusivefuture_home_approach_eyebrow); ?></span><?php endif; ?>
+                    <?php if ($inclusivefuture_home_approach_heading) : ?><h2><?php echo esc_html($inclusivefuture_home_approach_heading); ?></h2><?php endif; ?>
+                </div><?php if ($inclusivefuture_home_approach_body) : ?><p class="sub"><?php echo esc_html($inclusivefuture_home_approach_body); ?></p><?php endif; ?></div>
                 <div class="pillars-row">
-                    <a class="pc" href="<?php echo esc_url($inclusivefuture_about_url . '#evidence'); ?>" data-aos="fade-up" data-aos-delay="50">
-                        <div class="pc-img">
-                            <img src="<?php echo esc_url(inclusivefuture_wocro_image_uri('img_data_woman.jpeg')); ?>" alt="<?php esc_attr_e('Evidence and data', 'inclusivefuture'); ?>" loading="lazy">
-                            <div class="pc-img-ov"></div>
-                        </div>
-                        <div class="pc-body">
-                            <div class="pc-num">01</div>
-                            <div class="pc-name"><?php esc_html_e('Evidence & Insight', 'inclusivefuture'); ?></div>
-                            <h3><?php esc_html_e('Creating the foundation for shared understanding', 'inclusivefuture'); ?></h3>
-                            <p><?php esc_html_e('Creating and curating evidence that enables shared understanding and stronger decisions across the ecosystem.', 'inclusivefuture'); ?></p>
-                            <span class="pc-link">
-                                <?php esc_html_e('Read More', 'inclusivefuture'); ?>
-                                <span class="material-icons wocro-icon-inline" aria-hidden="true">arrow_forward</span>
-                            </span>
-                        </div>
-                    </a>
-
-                    <div class="pc-sep" aria-hidden="true"></div>
-
-                    <a class="pc" href="<?php echo esc_url($inclusivefuture_about_url . '#narrative'); ?>" data-aos="fade-up" data-aos-delay="100">
-                        <div class="pc-img">
-                            <img src="<?php echo esc_url(inclusivefuture_wocro_image_uri('img_speaking.jpeg')); ?>" alt="<?php esc_attr_e('Narrative and voice', 'inclusivefuture'); ?>" loading="lazy">
-                            <div class="pc-img-ov"></div>
-                        </div>
-                        <div class="pc-body">
-                            <div class="pc-num">02</div>
-                            <div class="pc-name"><?php esc_html_e('Narrative Change', 'inclusivefuture'); ?></div>
-                            <h3><?php esc_html_e('Translating insight into influence', 'inclusivefuture'); ?></h3>
-                            <p><?php esc_html_e('Translating evidence into narratives that shape public understanding and influence policy conversations.', 'inclusivefuture'); ?></p>
-                            <span class="pc-link">
-                                <?php esc_html_e('Read More', 'inclusivefuture'); ?>
-                                <span class="material-icons wocro-icon-inline" aria-hidden="true">arrow_forward</span>
-                            </span>
-                        </div>
-                    </a>
-
-                    <div class="pc-sep" aria-hidden="true"></div>
-
-                    <a class="pc" href="<?php echo esc_url($inclusivefuture_about_url . '#collaboration'); ?>" data-aos="fade-up" data-aos-delay="150">
-                        <div class="pc-img">
-                            <img src="<?php echo esc_url(inclusivefuture_wocro_image_uri('img_women_group.jpeg')); ?>" alt="<?php esc_attr_e('Ecosystem collaboration', 'inclusivefuture'); ?>" loading="lazy">
-                            <div class="pc-img-ov"></div>
-                        </div>
-                        <div class="pc-body">
-                            <div class="pc-num">03</div>
-                            <div class="pc-name"><?php esc_html_e('Ecosystem Collaboration', 'inclusivefuture'); ?></div>
-                            <h3><?php esc_html_e('Aligning collective action', 'inclusivefuture'); ?></h3>
-                            <p><?php esc_html_e('Aligning actors, learning, and action across the ecosystem for greater collective impact.', 'inclusivefuture'); ?></p>
-                            <span class="pc-link">
-                                <?php esc_html_e('Read More', 'inclusivefuture'); ?>
-                                <span class="material-icons wocro-icon-inline" aria-hidden="true">arrow_forward</span>
-                            </span>
-                        </div>
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <section class="values-s">
-            <div class="wocro-container">
-                <span class="eyebrow"><?php esc_html_e('Our Values', 'inclusivefuture'); ?></span>
-                <h2><?php esc_html_e('What guides everything we do', 'inclusivefuture'); ?></h2>
-                <div class="values-panel">
-                    <div class="values-row">
-                        <div class="val" data-aos="fade-up" data-aos-delay="50">
-                            <span class="val-icon">
-                                <span class="material-icons" aria-hidden="true">query_stats</span>
-                            </span>
-                            <h4><?php esc_html_e('Evidence-driven', 'inclusivefuture'); ?></h4>
-                            <p><?php esc_html_e('Every decision and action is grounded in rigorous, contextual evidence.', 'inclusivefuture'); ?></p>
-                        </div>
-                        <div class="val" data-aos="fade-up" data-aos-delay="100">
-                            <span class="val-icon">
-                                <span class="material-icons" aria-hidden="true">groups</span>
-                            </span>
-                            <h4><?php esc_html_e('People-centered', 'inclusivefuture'); ?></h4>
-                            <p><?php esc_html_e('The lived realities of women and children shape everything we do.', 'inclusivefuture'); ?></p>
-                        </div>
-                        <div class="val" data-aos="fade-up" data-aos-delay="150">
-                            <span class="val-icon">
-                                <span class="material-icons" aria-hidden="true">balance</span>
-                            </span>
-                            <h4><?php esc_html_e('Rights-focused', 'inclusivefuture'); ?></h4>
-                            <p><?php esc_html_e('We frame our work through a rights lens, not charity or aid narratives.', 'inclusivefuture'); ?></p>
-                        </div>
-                        <div class="val" data-aos="fade-up" data-aos-delay="200">
-                            <span class="val-icon">
-                                <span class="material-icons" aria-hidden="true">sync_alt</span>
-                            </span>
-                            <h4><?php esc_html_e('Shared learning', 'inclusivefuture'); ?></h4>
-                            <p><?php esc_html_e('We build openly, share findings freely, and learn collectively.', 'inclusivefuture'); ?></p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="ms" data-aos="fade-up">
-                    <div class="ms-img" data-aos="fade-right">
-                        <img src="<?php echo esc_url(inclusivefuture_wocro_image_uri('img_baby.jpeg')); ?>" alt="<?php esc_attr_e('Mother and baby', 'inclusivefuture'); ?>" loading="lazy">
-                    </div>
-                    <div class="ms-text" data-aos="fade-left">
-                        <h2>
-                            <?php esc_html_e('Bridging knowledge and', 'inclusivefuture'); ?>
-                            <em><?php esc_html_e('collective action', 'inclusivefuture'); ?></em>
-                        </h2>
-                        <p><?php esc_html_e('WoCRO exists because evidence alone does not shift systems. We connect research, narrative, and ecosystem-wide collaboration so that insight reaches the people and institutions who can act on it.', 'inclusivefuture'); ?></p>
-                        <a class="btn btn-coral ms-cta" href="<?php echo esc_url($inclusivefuture_about_url); ?>">
-                            <?php esc_html_e('Learn About Our Approach', 'inclusivefuture'); ?>
-                            <span class="material-icons wocro-icon-inline" aria-hidden="true">arrow_forward</span>
+                    <?php foreach ($inclusivefuture_home_pillars as $inclusivefuture_index => $inclusivefuture_pillar) : ?>
+                        <?php $inclusivefuture_pillar = is_array($inclusivefuture_pillar) ? $inclusivefuture_pillar : []; $inclusivefuture_pillar_image = trim((string) ($inclusivefuture_pillar['image'] ?? '')); if (! $inclusivefuture_pillar_image && empty($inclusivefuture_pillar['heading'])) { continue; } ?>
+                        <a class="pc" href="<?php echo esc_url((string) ($inclusivefuture_pillar['link_url'] ?? '')); ?>">
+                            <?php if ($inclusivefuture_pillar_image) : ?><div class="pc-img"><img src="<?php echo esc_url($inclusivefuture_pillar_image); ?>" alt="<?php echo esc_attr((string) ($inclusivefuture_pillar['image_alt'] ?? '')); ?>" loading="lazy"><div class="pc-img-ov"></div></div><?php endif; ?>
+                            <div class="pc-body"><div class="pc-num"><?php echo esc_html(str_pad((string) ($inclusivefuture_index + 1), 2, '0', STR_PAD_LEFT)); ?></div><?php if (! empty($inclusivefuture_pillar['label'])) : ?><div class="pc-name"><?php echo esc_html((string) $inclusivefuture_pillar['label']); ?></div><?php endif; ?><?php if (! empty($inclusivefuture_pillar['heading'])) : ?><h3><?php echo esc_html((string) $inclusivefuture_pillar['heading']); ?></h3><?php endif; ?><?php if (! empty($inclusivefuture_pillar['body'])) : ?><p><?php echo esc_html((string) $inclusivefuture_pillar['body']); ?></p><?php endif; ?><?php if (! empty($inclusivefuture_pillar['link_label'])) : ?><span class="pc-link"><?php echo esc_html((string) $inclusivefuture_pillar['link_label']); ?> &rarr;</span><?php endif; ?></div>
                         </a>
-                    </div>
+                    <?php endforeach; ?>
                 </div>
-            </div>
-        </section>
+            </div></section>
+        <?php endif; ?>
 
-        <section class="gcta" id="cta">
-            <div class="wocro-container">
-                <h2><?php esc_html_e('Stay connected', 'inclusivefuture'); ?></h2>
-                <p><?php esc_html_e('Whether you work in research, advocacy, policy, media, or funding - there\'s a place for you in this work.', 'inclusivefuture'); ?></p>
-                <div class="gcta-btns">
-                    <a class="btn btn-white" href="<?php echo esc_url($inclusivefuture_contact_url); ?>">
-                        <span class="material-icons wocro-icon-inline" aria-hidden="true">mail</span>
-                        <?php esc_html_e('Get in Touch', 'inclusivefuture'); ?>
-                    </a>
-                    <a class="btn btn-ghost-white" href="<?php echo esc_url($inclusivefuture_contact_url); ?>">
-                        <span class="material-icons wocro-icon-inline" aria-hidden="true">notifications</span>
-                        <?php esc_html_e('Stay Informed', 'inclusivefuture'); ?>
-                    </a>
-                </div>
-            </div>
-        </section>
+        <?php if ($inclusivefuture_home_programmes_eyebrow || $inclusivefuture_home_programmes_heading || $inclusivefuture_home_programmes_body || $inclusivefuture_home_programme_heading) : ?>
+            <section class="ifi-programmes"><div class="wocro-container">
+                <?php if ($inclusivefuture_home_programmes_eyebrow) : ?><span class="eyebrow"><?php echo esc_html($inclusivefuture_home_programmes_eyebrow); ?></span><?php endif; ?>
+                <?php if ($inclusivefuture_home_programmes_heading) : ?><h2><?php echo esc_html($inclusivefuture_home_programmes_heading); ?></h2><?php endif; ?>
+                <?php if ($inclusivefuture_home_programmes_body) : ?><p class="ifi-programmes__intro"><?php echo esc_html($inclusivefuture_home_programmes_body); ?></p><?php endif; ?>
+                <?php if ($inclusivefuture_home_programme_image || $inclusivefuture_home_programme_heading || $inclusivefuture_home_programme_body) : ?><article class="ifi-programme-feature">
+                    <?php if ($inclusivefuture_home_programme_image) : ?><div class="ifi-programme-feature__visual" style="background-image: linear-gradient(160deg, rgba(18,48,91,.9), rgba(18,48,91,.72)), url('<?php echo esc_url($inclusivefuture_home_programme_image); ?>');"><?php if ($inclusivefuture_home_programme_label) : ?><span><?php echo esc_html($inclusivefuture_home_programme_label); ?></span><?php endif; ?><?php if ($inclusivefuture_home_programme_heading) : ?><h3><?php echo esc_html($inclusivefuture_home_programme_heading); ?></h3><?php endif; ?></div><?php endif; ?>
+                    <div class="ifi-programme-feature__copy"><?php if ($inclusivefuture_home_programme_body) : ?><p><?php echo esc_html($inclusivefuture_home_programme_body); ?></p><?php endif; ?><?php if ($inclusivefuture_home_programme_link_label && $inclusivefuture_home_programme_link_url) : ?><a href="<?php echo esc_url($inclusivefuture_home_programme_link_url); ?>"><?php echo esc_html($inclusivefuture_home_programme_link_label); ?> &rarr;</a><?php endif; ?></div>
+                </article><?php endif; ?>
+            </div></section>
+        <?php endif; ?>
+
+        <?php if ($inclusivefuture_home_cta_heading || $inclusivefuture_home_cta_body || $inclusivefuture_home_cta_primary_label || $inclusivefuture_home_cta_secondary_label) : ?>
+            <section class="wocro-cta-band"<?php if ($inclusivefuture_home_cta_image) : ?> style="--wocro-cta-image: url('<?php echo esc_url($inclusivefuture_home_cta_image); ?>');"<?php endif; ?>><div class="wocro-cta-band__image" aria-hidden="true"></div><div class="wocro-cta-band__overlay" aria-hidden="true"></div><div class="wocro-container wocro-cta-band__inner"><div class="wocro-cta-band__copy"><?php if ($inclusivefuture_home_cta_heading) : ?><h2><?php echo esc_html($inclusivefuture_home_cta_heading); ?></h2><?php endif; ?><?php if ($inclusivefuture_home_cta_body) : ?><p><?php echo esc_html($inclusivefuture_home_cta_body); ?></p><?php endif; ?></div><div class="wocro-cta-band__actions"><?php if ($inclusivefuture_home_cta_primary_label && $inclusivefuture_home_cta_primary_url) : ?><a class="wocro-button wocro-button--light" href="<?php echo esc_url($inclusivefuture_home_cta_primary_url); ?>"><?php echo esc_html($inclusivefuture_home_cta_primary_label); ?></a><?php endif; ?><?php if ($inclusivefuture_home_cta_secondary_label && $inclusivefuture_home_cta_secondary_url) : ?><a class="wocro-button wocro-button--outline-light" href="<?php echo esc_url($inclusivefuture_home_cta_secondary_url); ?>"><?php echo esc_html($inclusivefuture_home_cta_secondary_label); ?></a><?php endif; ?></div></div></section>
+        <?php endif; ?>
     </div>
 </main>
